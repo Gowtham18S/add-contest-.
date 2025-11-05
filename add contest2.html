@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TourMate – Travel Blog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Body Background - Cinematic Image */
+    body {
+      background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Dim Overlay for Readability */
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(2px);
+      min-height: 100vh;
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay flex flex-col min-h-screen justify-between">
+    <!-- Header -->
+    <header class="p-6 text-center bg-black/40 backdrop-blur-md">
+      <div class="flex justify-center items-center space-x-4">
+        <img
+          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80"
+          alt="TourMate Logo"
+          class="w-14 h-14 rounded-xl shadow-lg ring-2 ring-yellow-300"
+        />
+        <h1 class="text-4xl font-extrabold text-yellow-300 tracking-widest drop-shadow-lg">
+          TourMate
+        </h1>
+      </div>
+      <p class="mt-2 text-lg text-yellow-100 italic">
+        “Your journey, your story, your adventure.”
+      </p>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="text-center flex flex-col justify-center flex-grow px-6 fade-in"
+    >
+      <h2
+        class="text-5xl md:text-6xl font-extrabold text-yellow-300 drop-shadow-2xl mb-4"
+      >
+        Share Your Adventure 🌍
+      </h2>
+      <p
+        class="text-lg md:text-xl text-yellow-100 mb-8 max-w-2xl mx-auto"
+      >
+        Capture your unforgettable journeys and inspire others to travel the
+        world.
+      </p>
+      <button
+        id="startStoryBtn"
+        class="bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-500 hover:from-pink-500 hover:to-yellow-400 text-black px-8 py-3 text-lg font-semibold rounded-full shadow-lg transition-transform transform hover:scale-105"
+      >
+        Start Your Story ✈️
+      </button>
+    </section>
+
+    <!-- Story Form Section -->
+    <section id="storySection" class="hidden p-8 bg-black/60 backdrop-blur-md fade-in">
+      <h2 class="text-3xl font-bold text-yellow-300 mb-6 text-center">
+        ✍️ Write Your Travel Blog
+      </h2>
+      <form id="blogForm" class="max-w-3xl mx-auto space-y-6">
+        <div>
+          <label class="block text-lg mb-2 text-yellow-100">Blog Title</label>
+          <input
+            type="text"
+            id="title"
+            placeholder="Enter blog title"
+            class="w-full p-3 rounded-lg text-gray-900 focus:ring-4 focus:ring-yellow-300 outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-lg mb-2 text-yellow-100">Your Story</label>
+          <textarea
+            id="content"
+            maxlength="1000"
+            placeholder="Share your journey..."
+            class="w-full h-40 p-3 rounded-lg text-gray-900 focus:ring-4 focus:ring-yellow-300 outline-none"
+          ></textarea>
+          <p id="charCount" class="text-sm text-yellow-200 mt-1">
+            0 / 1000 characters
+          </p>
+        </div>
+        <div>
+          <label class="block text-lg mb-2 text-yellow-100">Upload Image/Video</label>
+          <input
+            type="file"
+            id="media"
+            accept="image/*,video/*"
+            class="w-full text-yellow-100"
+          />
+        </div>
+        <button
+          type="submit"
+          class="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-6 py-3 rounded-full font-semibold hover:from-orange-500 hover:to-yellow-400 shadow-lg transition-transform hover:scale-105"
+        >
+          Publish Story 🚀
+        </button>
+      </form>
+
+      <!-- Blog Posts Appear Here -->
+      <div id="posts" class="mt-10 space-y-8 max-w-3xl mx-auto"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 backdrop-blur-md text-center py-4">
+      <p class="text-yellow-200">
+        © 2025 TourMate | Made with ❤️ for Travellers
+      </p>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const startBtn = document.getElementById("startStoryBtn");
+    const storySection = document.getElementById("storySection");
+    const charCount = document.getElementById("charCount");
+    const content = document.getElementById("content");
+    const posts = document.getElementById("posts");
+
+    startBtn.addEventListener("click", () => {
+      storySection.classList.remove("hidden");
+      storySection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    content.addEventListener("input", () => {
+      charCount.textContent = `${content.value.length} / 1000 characters`;
+    });
+
+    document
+      .getElementById("blogForm")
+      .addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("title").value.trim();
+        const text = content.value.trim();
+        const file = document.getElementById("media").files[0];
+        if (!title || !text) {
+          alert("Please fill out the title and your story!");
+          return;
+        }
+
+        const postDiv = document.createElement("div");
+        postDiv.className =
+          "bg-white/10 border border-yellow-300/20 p-5 rounded-xl backdrop-blur-md fade-in";
+
+        let mediaHTML = "";
+        if (file) {
+          const url = URL.createObjectURL(file);
+          mediaHTML = file.type.startsWith("image/")
+            ? `<img src="${url}" class="w-full rounded-lg mt-3 shadow-md">`
+            : `<video controls class="w-full rounded-lg mt-3 shadow-md"><source src="${url}" type="${file.type}"></video>`;
+        }
+
+        postDiv.innerHTML = `
+          <h3 class="text-2xl font-bold text-yellow-300">${title}</h3>
+          <p class="text-yellow-100 mt-2">${text}</p>
+          ${mediaHTML}
+        `;
+        posts.prepend(postDiv);
+        e.target.reset();
+        charCount.textContent = "0 / 1000 characters";
+      });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
